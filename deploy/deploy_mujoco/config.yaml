@@ -1,0 +1,69 @@
+policy_path: "{LEGGED_GYM_ROOT_DIR}/../deploy/pretrain_model/carry_box.onnx"
+xml_path: "{LEGGED_GYM_ROOT_DIR}/resources/robots/g1/scene.xml"
+
+# Simulation
+simulation_duration: 600.0
+simulation_dt: 0.005
+control_decimation: 4
+
+# Dimensions
+num_actions: 29
+num_obs: 123
+num_history: 6
+
+# Scales
+ang_vel_scale: 0.25
+dof_pos_scale: 1.0
+dof_vel_scale: 0.05
+lin_vel_scale: 2.0
+action_scale: 0.25
+
+# ---------------------------------------------------------
+# Joint Order & Params
+# Order: 
+# 1. Left Leg (Pitch, Roll, Yaw, Knee, AnkleP, AnkleR)
+# 2. Right Leg (Pitch, Roll, Yaw, Knee, AnkleP, AnkleR)
+# 3. Waist (Yaw, Roll, Pitch)
+# 4. Left Arm (ShoP, ShoR, ShoY, Elbow, WristR, WristP, WristY)
+# 5. Right Arm (ShoP, ShoR, ShoY, Elbow, WristR, WristP, WristY)
+# ---------------------------------------------------------
+
+kps: [
+    # Left Leg (6)
+    150, 150, 150, 300, 40, 40,
+    # Right Leg (6)
+    150, 150, 150, 300, 40, 40,
+    # Waist (3)
+    300, 300, 300,
+    # Left Arm (7)
+    200, 200, 200, 100, 20, 20, 20,
+    # Right Arm (7)
+    200, 200, 200, 100, 20, 20, 20
+]
+
+kds: [
+    # Left Leg
+    2, 2, 2, 4, 1, 1,
+    # Right Leg
+    2, 2, 2, 4, 1, 1,
+    # Waist
+    4, 4, 4,
+    # Left Arm
+    3, 3, 3, 1, 0.5, 0.5, 0.5,
+    # Right Arm
+    3, 3, 3, 1, 0.5, 0.5, 0.5
+]
+
+# Default Angles based on G1Cfg.init_state
+default_angles: [
+    # Left Leg: HipP, HipR, HipY, Knee, AnkP, AnkR
+    -0.1, 0.0, 0.0, 0.3, -0.2, 0.0,
+    # Right Leg: HipP, HipR, HipY, Knee, AnkP, AnkR
+    -0.1, 0.0, 0.0, 0.3, -0.2, 0.0,
+    # Waist: Yaw, Roll, Pitch
+    0.0, 0.0, 0.0,
+    # Left Arm: ShoP, ShoR, ShoY, Elbow, WristR, WristP, WristY
+    0.0, 0.1, 0.0, 1.2, 0.0, 0.0, 0.0,
+    # Right Arm: ShoP, ShoR, ShoY, Elbow, WristR, WristP, WristY
+    0.0, -0.1, 0.0, 1.2, 0.0, 0.0, 0.0
+]
