@@ -11,3 +11,4 @@ setuptools
 tqdm
 wandb
 tensorboard
+mujoco

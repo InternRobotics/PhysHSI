@@ -93,6 +93,12 @@ For example, to play the CarryBox task:
 python legged_gym/scripts/play.py --task carrybox --resume_path resources/ckpt/carrybox.pt
 ```
 
+### Sim2sim(Mujoco)
+Only for sim2sim testing of the carry box task.
+```bash
+python deploy/deploy_mujoco/deploy_mujoco.py g1.yaml
+```
+
 > ⚠️ Note:
 > 
 > During the first 1–2 episodes of `play.py`, you may observe slight interpenetration between the robot, the object, or the platform.
